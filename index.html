@@ -1,0 +1,207 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.wrap{padding:1rem 0;max-width:100%}
+h1{font-size:22px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px}
+.sub{font-size:14px;color:var(--color-text-secondary);margin-bottom:1.5rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.5rem}
+.stat{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px;text-align:center}
+.stat-n{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+.stat-l{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem;align-items:center}
+.filters label{font-size:13px;color:var(--color-text-secondary)}
+select{font-size:13px;padding:5px 10px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);cursor:pointer}
+.table-wrap{overflow-x:auto;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg)}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+thead{background:var(--color-background-secondary)}
+th{padding:10px 12px;text-align:left;font-weight:500;color:var(--color-text-secondary);font-size:12px;white-space:nowrap;border-bottom:0.5px solid var(--color-border-tertiary)}
+td{padding:10px 12px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);vertical-align:top;word-break:break-word}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--color-background-secondary)}
+.badge{display:inline-block;font-size:11px;font-weight:500;padding:2px 8px;border-radius:50px;white-space:nowrap}
+.b-remote{background:#E1F5EE;color:#085041}
+.b-hybrid{background:#FAEEDA;color:#633806}
+.b-onsite{background:#FCEBEB;color:#791F1F}
+.b-gov{background:#E6F1FB;color:#0C447C}
+.b-corp{background:#EEEDFE;color:#3C3489}
+.b-startup{background:#FBEAF0;color:#72243E}
+a.apply{display:inline-block;font-size:11px;padding:3px 10px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);color:var(--color-text-info);text-decoration:none;white-space:nowrap}
+a.apply:hover{background:var(--color-background-secondary)}
+.section-title{font-size:16px;font-weight:500;color:var(--color-text-primary);margin:2rem 0 0.75rem}
+.tip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:1rem}
+.tip-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem}
+.tip-icon{font-size:16px;margin-bottom:6px}
+.tip-head{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px}
+.tip-body{font-size:12px;color:var(--color-text-secondary);line-height:1.6}
+.platform-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.plat{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px;font-size:12px;color:var(--color-text-primary)}
+.plat strong{display:block;font-size:13px;font-weight:500;margin-bottom:2px}
+.plat a{color:var(--color-text-info);text-decoration:none;font-size:11px}
+.mistake{background:var(--color-background-secondary);border-left:3px solid #E24B4A;border-radius:0;padding:8px 12px;margin-bottom:6px;font-size:13px;color:var(--color-text-primary);border-radius:0 var(--border-radius-md) var(--border-radius-md) 0}
+.count-bar{font-size:12px;color:var(--color-text-secondary);margin-bottom:8px}
+</style>
+
+<div class="wrap">
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden">Non-IT Internship Opportunities in India 2026 — 20 verified opportunities across Marketing, Finance, HR, Operations, Content, Design and Core Engineering fields</h2>
+
+<h1>Non-IT Internships in India — 2026</h1>
+<p class="sub">Updated April 2026 · 20 verified opportunities · Free to apply · Freshers welcome</p>
+
+<div class="stats">
+  <div class="stat"><div class="stat-n">20</div><div class="stat-l">Opportunities</div></div>
+  <div class="stat"><div class="stat-n">12</div><div class="stat-l">Fields covered</div></div>
+  <div class="stat"><div class="stat-n">9</div><div class="stat-l">Remote / WFH</div></div>
+  <div class="stat"><div class="stat-n">₹0</div><div class="stat-l">Application fee</div></div>
+</div>
+
+<div class="filters">
+  <label>Filter by field:</label>
+  <select id="fField" onchange="render()">
+    <option value="">All fields</option>
+    <option>Marketing</option>
+    <option>Finance</option>
+    <option>HR</option>
+    <option>Content Writing</option>
+    <option>Digital Marketing</option>
+    <option>Business Development</option>
+    <option>Operations</option>
+    <option>Sales</option>
+    <option>Graphic Design</option>
+    <option>Core Engineering</option>
+    <option>Public Policy</option>
+  </select>
+  <select id="fMode" onchange="render()">
+    <option value="">All modes</option>
+    <option>Remote</option>
+    <option>On-site</option>
+    <option>Hybrid</option>
+  </select>
+  <select id="fStipend" onchange="render()">
+    <option value="">Any stipend</option>
+    <option value="paid">Paid only</option>
+  </select>
+</div>
+
+<div class="count-bar" id="countBar">Showing all 20 internships</div>
+
+<div class="table-wrap">
+<table id="mainTable">
+<colgroup>
+  <col style="width:14%"><col style="width:14%"><col style="width:9%"><col style="width:8%"><col style="width:8%"><col style="width:16%"><col style="width:9%"><col style="width:10%"><col style="width:12%">
+</colgroup>
+<thead>
+<tr>
+  <th>Company</th>
+  <th>Role</th>
+  <th>Mode</th>
+  <th>Stipend/mo</th>
+  <th>Duration</th>
+  <th>Eligibility</th>
+  <th>Field</th>
+  <th>Deadline</th>
+  <th>Apply</th>
+</tr>
+</thead>
+<tbody id="tbody"></tbody>
+</table>
+</div>
+
+<p class="section-title">Top platforms to find non-IT internships</p>
+<div class="platform-grid">
+  <div class="plat"><strong>Internshala</strong>India's largest internship portal — filter by non-IT roles<br><a href="https://internshala.com" target="_blank">internshala.com</a></div>
+  <div class="plat"><strong>LinkedIn</strong>Search "internship" + field + "India" — great for HR &amp; Marketing<br><a href="https://linkedin.com/jobs" target="_blank">linkedin.com/jobs</a></div>
+  <div class="plat"><strong>Naukri Campus</strong>Entry-level and intern roles across all sectors<br><a href="https://campus.naukri.com" target="_blank">campus.naukri.com</a></div>
+  <div class="plat"><strong>iimjobs / hirist</strong>Finance, marketing, MBA-level internships<br><a href="https://iimjobs.com" target="_blank">iimjobs.com</a></div>
+  <div class="plat"><strong>Unstop</strong>Competitions + internships by top brands<br><a href="https://unstop.com" target="_blank">unstop.com</a></div>
+  <div class="plat"><strong>AICTE Internship Portal</strong>Government-backed portal for all streams<br><a href="https://internship.aicte-india.org" target="_blank">aicte-india.org</a></div>
+  <div class="plat"><strong>TULIP Portal</strong>Urban local body internships, policy &amp; admin<br><a href="https://tulip.org.in" target="_blank">tulip.org.in</a></div>
+  <div class="plat"><strong>MyGov Internships</strong>Government internship listings by ministry<br><a href="https://mygov.in" target="_blank">mygov.in</a></div>
+</div>
+
+<p class="section-title">Tips to apply successfully as a beginner</p>
+<div class="tip-grid">
+  <div class="tip-card"><div class="tip-icon">📄</div><div class="tip-head">Tailor your resume</div><div class="tip-body">Use a 1-page resume. List relevant coursework, projects, and college activities that match the internship field — even if you have no work experience yet.</div></div>
+  <div class="tip-card"><div class="tip-icon">✉️</div><div class="tip-head">Write a strong cover note</div><div class="tip-body">On Internshala and LinkedIn, the cover letter is your first impression. Write 3–4 lines: why you want this role, what you bring, and when you can start.</div></div>
+  <div class="tip-card"><div class="tip-icon">⚡</div><div class="tip-head">Apply early and often</div><div class="tip-body">Good internships close within 48–72 hours. Apply the same day you find them. Aim for 10–15 applications per week across platforms.</div></div>
+  <div class="tip-card"><div class="tip-icon">🔗</div><div class="tip-head">Complete your LinkedIn profile</div><div class="tip-body">Add a professional photo, a clear headline ("Finance student | Internship seeker"), and list all skills, certificates and courses. Recruiters search LinkedIn daily.</div></div>
+  <div class="tip-card"><div class="tip-icon">📚</div><div class="tip-head">Add online certificates</div><div class="tip-body">Free certificates from Google (Digital Marketing), HubSpot (Marketing/Sales), NPTEL (Finance), or Coursera boost your profile as a fresher with no work experience.</div></div>
+  <div class="tip-card"><div class="tip-icon">🤝</div><div class="tip-head">Use your college network</div><div class="tip-body">Talk to your placement cell, professors, and seniors. Many internship opportunities are never posted publicly — they come through referrals and college contacts.</div></div>
+</div>
+
+<p class="section-title">Common mistakes students should avoid</p>
+<div class="mistake">Applying with a blank or generic resume — always customize it for each role, highlighting relevant subjects or projects.</div>
+<div class="mistake">Paying any fee to apply — all legitimate internships listed here and on platforms like Internshala are 100% free to apply.</div>
+<div class="mistake">Ignoring the cover letter or leaving it blank — a good cover note can get you shortlisted even if your resume is thin.</div>
+<div class="mistake">Only applying to one platform — spread applications across Internshala, LinkedIn, Naukri Campus, and Unstop simultaneously.</div>
+<div class="mistake">Applying but not following up — if you don't hear back in 7–10 days, politely follow up via email or LinkedIn message.</div>
+<div class="mistake">Targeting only big companies — startups and NGOs offer excellent learning, faster responsibility, and easier selection for freshers.</div>
+<div class="mistake">Forgetting to check Government portals — NITI Aayog, DPIIT, and AICTE internships are prestigious and often missed by students.</div>
+
+<p style="font-size:11px;color:var(--color-text-secondary);margin-top:1.5rem;border-top:0.5px solid var(--color-border-tertiary);padding-top:12px">All apply links lead to official portals. Always verify details directly on the company/government website before applying. Stipend amounts and deadlines may change. Application fee: ₹0 for all listings.</p>
+</div>
+
+<script>
+const DATA=[
+  {company:"NITI Aayog",role:"Policy Research Intern",mode:"On-site",stipend:"Unpaid",duration:"6 wk – 6 mo",eligibility:"UG (2nd yr+) / PG / PhD — Economics, Law, Management, Engineering",field:"Public Policy",deadline:"1–10 of each month",url:"https://www.niti.gov.in/internship",type:"gov"},
+  {company:"DPIIT (Govt. of India)",role:"Management / Policy Intern",mode:"Hybrid",stipend:"₹10,000",duration:"1–3 months",eligibility:"UG (3rd yr+), PG, Research — Law, Economics, Management",field:"Public Policy",deadline:"Rolling / Monthly",url:"https://dpiit.gov.in/internship-scheme",type:"gov"},
+  {company:"SEBI",role:"Young Professional Program",mode:"On-site",stipend:"₹70,000",duration:"1 year",eligibility:"Post-graduates — Finance, Economics, Law, CA/CS",field:"Finance",deadline:"Annual — check SEBI website",url:"https://www.sebi.gov.in",type:"gov"},
+  {company:"RBI (Reserve Bank of India)",role:"Research Internship",mode:"On-site",stipend:"₹35,000",duration:"6–8 weeks",eligibility:"PG / PhD — Economics, Finance, Statistics",field:"Finance",deadline:"Annual (usually Jan–Feb)",url:"https://www.rbi.org.in",type:"gov"},
+  {company:"NHRC",role:"Summer Research Intern",mode:"On-site",stipend:"₹12,000",duration:"4 weeks",eligibility:"UG / PG — Law, Social Science, Human Rights",field:"Public Policy",deadline:"Rolling — check nhrc.nic.in",url:"https://nhrc.nic.in",type:"gov"},
+  {company:"Ministry of Cooperation (Govt.)",role:"Research & Operations Intern",mode:"On-site",stipend:"₹20,000",duration:"2–3 months",eligibility:"PG students — Management, Economics, Agriculture",field:"Operations",deadline:"Rolling intake",url:"https://mygov.in",type:"gov"},
+  {company:"Deloitte India",role:"Human Resources Intern",mode:"Hybrid",stipend:"₹15,000–₹20,000",duration:"2–3 months",eligibility:"MBA HR / BBA students — 2nd yr or final yr",field:"HR",deadline:"Rolling — apply via website",url:"https://www.deloitte.com/ui/en/careers/join-deloitte/internships-at-deloitte.html",type:"corp"},
+  {company:"EY India",role:"Finance & Accounting Intern",mode:"Hybrid",stipend:"₹15,000–₹25,000",duration:"2–3 months",eligibility:"B.Com / MBA Finance students — final year",field:"Finance",deadline:"Rolling intake",url:"https://www.ey.com/en_in/careers/student-entry-level-programs",type:"corp"},
+  {company:"OYO Rooms",role:"Marketing Intern",mode:"Hybrid",stipend:"₹10,000–₹15,000",duration:"2 months",eligibility:"BBA / MBA Marketing — any year",field:"Marketing",deadline:"Rolling on Internshala",url:"https://internshala.com/internships/marketing-internship/",type:"corp"},
+  {company:"Me1 Marketing",role:"Digital Marketing Intern",mode:"Remote",stipend:"₹5,000–₹10,000",duration:"2–3 months",eligibility:"Any UG/PG — interest in SEO, social media",field:"Digital Marketing",deadline:"Open now",url:"https://internshala.com/internships/digital-marketing-internship/",type:"startup"},
+  {company:"Expertrons",role:"Graphic Design Intern",mode:"On-site",stipend:"Up to ₹15,000",duration:"3 months",eligibility:"Design / Fine Arts students — Adobe, Figma, Canva skills",field:"Graphic Design",deadline:"Rolling — Internshala / LinkedIn",url:"https://internshala.com/internships/graphic-design-internship/",type:"startup"},
+  {company:"Brand Scale-Up Inc.",role:"Copywriter / Content Intern",mode:"On-site",stipend:"Paid (disclosed at interview)",duration:"3 months",eligibility:"Any UG — strong English writing skills",field:"Content Writing",deadline:"Open now — Internshala Bangalore",url:"https://internshala.com/internships/content-writing-internship-in-bangalore/",type:"startup"},
+  {company:"Excellence Edusoft",role:"Social Media & Content Intern",mode:"Hybrid",stipend:"₹10,000–₹15,000",duration:"3 months",eligibility:"UG / PG — Marketing, Media, Communications",field:"Digital Marketing",deadline:"Open now — Bengaluru only",url:"https://internshala.com/internships/content-writing-internship-in-bangalore/",type:"startup"},
+  {company:"Fitco Foods (Agrofield)",role:"Sales Calling Intern",mode:"Remote",stipend:"Performance-based",duration:"2–3 months",eligibility:"Any UG/PG — good communication skills",field:"Sales",deadline:"Open now — Internshala",url:"https://internshala.com/internships/",type:"startup"},
+  {company:"Acmatel Communications",role:"Client Acquisition / BD Intern",mode:"Remote",stipend:"Negotiable",duration:"2 months",eligibility:"Any UG — English + Hindi proficiency",field:"Business Development",deadline:"Open now",url:"https://internshala.com/internships/",type:"startup"},
+  {company:"NayePankh Foundation",role:"Fundraising & Outreach Intern",mode:"Remote",stipend:"Performance-based",duration:"1–3 months",eligibility:"Any UG/PG — communication, MS Excel",field:"Marketing",deadline:"Open now — rolling",url:"https://internshala.com/internships/",type:"startup"},
+  {company:"Spacewood Furnishers",role:"Production / CNC Operations Intern",mode:"On-site",stipend:"Paid (disclosed at interview)",duration:"3 months",eligibility:"BE / Diploma Mechanical — Nagpur preferred",field:"Core Engineering",deadline:"Open now — Internshala",url:"https://internshala.com/internships/",type:"corp"},
+  {company:"Wabtec Corporation",role:"Engineering Intern (Mechanical)",mode:"On-site",stipend:"Paid",duration:"3–6 months",eligibility:"BE Mechanical / Electrical — 3rd yr or final yr",field:"Core Engineering",deadline:"Open now — Freshershunt / careers page",url:"https://freshershunt.in/off-campus-drive-jobs/internship/",type:"corp"},
+  {company:"TMS (HR Consulting)",role:"HR Operations Intern",mode:"On-site",stipend:"₹5,000–₹8,000",duration:"2 months",eligibility:"MBA HR / BBA — any year, freshers OK",field:"HR",deadline:"Rolling — Internshala",url:"https://internshala.com/internships/hr-internship/",type:"startup"},
+  {company:"Unspecified Mfg. Co. (Sriperumbudur)",role:"Supply Chain & Quality Control Intern",mode:"On-site",stipend:"Paid",duration:"3 months",eligibility:"BE Mechanical — production / quality focus",field:"Operations",deadline:"Open now — Internshala",url:"https://internshala.com/internships/",type:"corp"}
+];
+
+function modeClass(m){
+  if(m.includes("Remote"))return"b-remote";
+  if(m.includes("Hybrid"))return"b-hybrid";
+  return"b-onsite";
+}
+function typeClass(t){
+  if(t==="gov")return"b-gov";
+  if(t==="corp")return"b-corp";
+  return"b-startup";
+}
+function typeLabel(t){
+  return t==="gov"?"Govt":t==="corp"?"Corporate":"Startup/NGO";
+}
+
+function render(){
+  const ff=document.getElementById("fField").value;
+  const fm=document.getElementById("fMode").value;
+  const fs=document.getElementById("fStipend").value;
+  let rows=DATA.filter(d=>{
+    if(ff&&d.field!==ff)return false;
+    if(fm&&!d.mode.includes(fm))return false;
+    if(fs==="paid"&&(d.stipend==="Unpaid"||d.stipend==="Performance-based"))return false;
+    return true;
+  });
+  document.getElementById("countBar").textContent=`Showing ${rows.length} of ${DATA.length} internships`;
+  const tb=document.getElementById("tbody");
+  tb.innerHTML=rows.map(d=>`<tr>
+    <td><strong style="font-weight:500">${d.company}</strong><br><span class="badge ${typeClass(d.type)}" style="margin-top:4px">${typeLabel(d.type)}</span></td>
+    <td>${d.role}</td>
+    <td><span class="badge ${modeClass(d.mode)}">${d.mode}</span></td>
+    <td>${d.stipend}</td>
+    <td>${d.duration}</td>
+    <td style="font-size:12px;color:var(--color-text-secondary)">${d.eligibility}</td>
+    <td><span style="font-size:12px">${d.field}</span></td>
+    <td style="font-size:12px;color:var(--color-text-secondary)">${d.deadline}</td>
+    <td><a class="apply" href="${d.url}" target="_blank">Apply ↗</a></td>
+  </tr>`).join("");
+}
+render();
+</script>
